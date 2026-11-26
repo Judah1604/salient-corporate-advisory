@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Corporate Governance Readiness Assessment — Salient Corporate Advisory Enterprises</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --cyan:#32CACA; --azure:#32434B; --azure-deep:#1e2c32;
+  --cyan-light:rgba(50,202,202,0.12); --cyan-mid:rgba(50,202,202,0.25);
+  --white:#ffffff; --off:#f5f8f8; --light:#eaf3f3; --border:#d0e6e6;
+  --text:#1e2c32; --muted:#6b8a94; --card:#ffffff;
+  --shadow:0 2px 20px rgba(50,67,75,0.10);
+  --r1:#32CACA; --r2:#2ab5b5; --r3:#f0c040; --r4:#e07030; --r5:#d94040;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--off);color:var(--text);min-height:100vh;overflow-x:hidden}
+.site-header{background:var(--azure);padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,0.18)}
+.logo-text h1{font-family:"Cormorant Garamond",serif;font-size:1.1rem;font-weight:700;color:#fff;line-height:1.1}
+.logo-text p{font-size:.66rem;font-weight:400;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.header-badge{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);background:rgba(50,202,202,.15);border:1px solid rgba(50,202,202,.3);border-radius:20px;padding:5px 14px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--azure-deep) 0%,var(--azure) 100%);padding:52px 40px 44px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 110%,rgba(50,202,202,.18) 0%,transparent 70%);pointer-events:none}
+.hero-tag{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);background:rgba(50,202,202,.12);border:1px solid rgba(50,202,202,.3);border-radius:20px;padding:5px 16px;margin-bottom:18px}
+.hero h2{font-family:"Cormorant Garamond",serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:#fff;line-height:1.15;margin-bottom:14px;position:relative}
+.hero h2 em{color:var(--cyan);font-style:italic}
+.hero p{color:#c7dbdb;max-width:560px;margin:0 auto 26px;font-size:.95rem;line-height:1.6;position:relative}
+.hero-meta{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;position:relative}
+.hero-meta div{font-size:.78rem;color:#c7dbdb}
+.hero-meta strong{display:block;color:#fff;font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.progress-bar{height:6px;background:var(--light);position:sticky;top:76px;z-index:90}
+.progress-fill{height:100%;background:var(--cyan);width:0%;transition:width .3s ease}
+#assessment-screen{padding:44px 0 70px}
+.section-wrap{margin-bottom:38px}
+.section-title{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:700;color:var(--azure);margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.section-title .num{background:var(--cyan);color:#fff;width:26px;height:26px;border-radius:50%;font-family:'Outfit';font-size:.78rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.section-sub{color:var(--muted);font-size:.85rem;margin-bottom:18px;margin-left:36px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:14px;box-shadow:var(--shadow)}
+.q-text{font-size:.95rem;font-weight:500;color:var(--text);margin-bottom:14px;line-height:1.5}
+.scale{display:flex;gap:8px;flex-wrap:wrap}
+.scale label{flex:1;min-width:88px;text-align:center;border:1.5px solid var(--border);border-radius:8px;padding:10px 6px;font-size:.72rem;color:var(--muted);cursor:pointer;transition:.15s;font-weight:500}
+.scale input{display:none}
+.scale input:checked + label{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.scale label:hover{border-color:var(--cyan)}
+.nav-row{display:flex;justify-content:center;margin-top:30px}
+.btn{background:var(--azure);color:#fff;border:none;padding:15px 34px;border-radius:30px;font-family:'Outfit';font-weight:600;font-size:.9rem;cursor:pointer;transition:.2s;letter-spacing:.02em}
+.btn:hover{background:var(--cyan);color:var(--azure-deep)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+#results-screen{display:none;padding:50px 0 80px}
+.score-hero{text-align:center;margin-bottom:44px}
+.score-ring{width:180px;height:180px;margin:0 auto 20px;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num strong{font-family:"Cormorant Garamond",serif;font-size:2.6rem;color:var(--azure);line-height:1}
+.score-num span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.stage-badge{display:inline-block;background:var(--cyan-light);border:1px solid var(--cyan-mid);color:var(--azure);font-weight:600;padding:8px 20px;border-radius:20px;font-size:.85rem;margin-bottom:12px}
+.stage-desc{max-width:520px;margin:0 auto;color:var(--muted);font-size:.9rem;line-height:1.6}
+.bar-block{margin-bottom:18px}
+.bar-label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:500;margin-bottom:6px;color:var(--text)}
+.bar-track{height:10px;background:var(--light);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;transition:width 1s ease}
+.rec-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-top:12px;border-left:4px solid var(--cyan)}
+.rec-card h4{font-family:"Cormorant Garamond",serif;font-size:1.1rem;color:var(--azure);margin-bottom:6px}
+.rec-card p{font-size:.85rem;color:var(--muted);line-height:1.55}
+.cta-block{background:linear-gradient(135deg,var(--azure-deep),var(--azure));border-radius:16px;padding:36px 32px;text-align:center;margin-top:40px}
+.cta-block h3{font-family:"Cormorant Garamond",serif;color:#fff;font-size:1.5rem;margin-bottom:10px}
+.cta-block p{color:#c7dbdb;font-size:.88rem;margin-bottom:22px;max-width:440px;margin-left:auto;margin-right:auto}
+.cta-btn{background:var(--cyan);color:var(--azure-deep);padding:14px 30px;border-radius:30px;font-weight:600;font-size:.88rem;display:inline-block;text-decoration:none}
+.next-intro{max-width:460px;margin:0 auto 24px}
+.next-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;text-align:left}
+.next-card{background:#fff;border-radius:12px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.next-card h4{font-family:"Cormorant Garamond",serif;font-size:1.25rem;color:var(--azure);line-height:1.2}
+.next-card p.card-note{color:var(--muted);font-size:.8rem;line-height:1.5;margin:0;max-width:none}
+.next-card label{font-size:.72rem;font-weight:600;color:var(--azure);display:block;margin-bottom:4px}
+.next-card input[type=text]{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-family:'Outfit',sans-serif;font-size:.88rem;color:var(--text);background:var(--off)}
+.next-card input[type=text]:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
+.next-card label.consent{display:flex;gap:10px;align-items:flex-start;font-size:.74rem;font-weight:400;color:var(--muted);line-height:1.45;margin:0}
+.consent input{margin-top:2px;accent-color:#2ab5b5}
+.lead-msg{min-height:1.1em;font-size:.76rem;color:#b3392f;margin:0}
+.btn-wa{background:var(--cyan);color:var(--azure-deep);border:none;padding:13px 22px;border-radius:30px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.88rem;cursor:pointer;margin-top:auto}
+.btn-wa:hover{background:#27b8b8}
+.btn-wa.ghost{background:transparent;border:1.5px solid var(--azure);color:var(--azure)}
+.btn-wa.ghost:hover{background:var(--azure);color:#fff}
+@media(max-width:700px){.next-grid{grid-template-columns:1fr}}
+.disclaimer-note{max-width:520px;margin:26px auto 0;font-size:.72rem;color:var(--muted);text-align:center;line-height:1.6}
+h3.results-title{text-align:center;font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--azure);margin:44px 0 20px}
+@media(max-width:640px){.site-header{padding:14px 18px}.hero{padding:40px 18px 34px}.section-sub{margin-left:0}.scale{gap:6px}.scale label{min-width:60px;font-size:.62rem;padding:8px 4px}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo-text">
+    <h1>Salient Corporate Advisory</h1>
+    <p>HR &middot; Organisation &middot; Governance</p>
+  </div>
+  <div class="header-badge">CORPORATE GOVERNANCE</div>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">Free Diagnostic Tool</div>
+  <h2>Corporate Governance <em>Readiness</em> Assessment</h2>
+  <p>A structured assessment of your delegation, controls, oversight and documentation — the governance foundations investors, lenders and institutional partners look for.</p>
+  <div class="hero-meta">
+    <div><strong>24</strong>Questions</div>
+    <div><strong>8</strong>Minutes</div>
+    <div><strong>6</strong>Categories</div>
+  </div>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<div id="assessment-screen" class="wrap">
+
+  <div class="nav-row">
+    <button class="btn" id="submitBtn" onclick="showResults()" disabled>See My Results →</button>
+  </div>
+</div>
+
+<div id="results-screen" class="wrap">
+  <div class="score-hero">
+    <div class="score-ring">
+      <svg width="180" height="180">
+        <circle cx="90" cy="90" r="78" stroke="#eaf3f3" stroke-width="14" fill="none"/>
+        <circle id="scoreCircle" cx="90" cy="90" r="78" stroke="#32CACA" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="490"/>
+      </svg>
+      <div class="score-num"><strong id="scoreNum">0%</strong><span>Overall Score</span></div>
+    </div>
+    <div class="stage-badge" id="stageBadge">—</div>
+    <p class="stage-desc" id="stageDesc"></p>
+  </div>
+
+  <h3 class="results-title">Category Breakdown</h3>
+  <div id="barBlocks"></div>
+
+  <h3 class="results-title">Where To Focus Next</h3>
+  <div id="recBlocks"></div>
+
+  <div class="cta-block">
+    <h3>What would you like to do with this result?</h3>
+    <p class="next-intro">Choose the way that suits you. Nothing is sent until you press a button, and you send the message yourself from your own WhatsApp.</p>
+    <div class="next-grid">
+      <div class="next-card">
+        <h4>Get my full report on WhatsApp</h4>
+        <p class="card-note">A short written note on your three weakest areas and where to start. No call needed.</p>
+        <div><label for="leadName">Your name</label><input type="text" id="leadName" autocomplete="name"></div>
+        <div><label for="leadCompany">Company</label><input type="text" id="leadCompany" autocomplete="organization"></div>
+        <div><label for="leadRole">Your role (optional)</label><input type="text" id="leadRole" autocomplete="organization-title"></div>
+        <label class="consent" for="leadConsent"><input type="checkbox" id="leadConsent"><span>I agree that Salient Corporate Advisory Enterprises may reply to me on WhatsApp about my result.</span></label>
+        <p class="lead-msg" id="leadMsg" role="alert"></p>
+        <button type="button" class="btn-wa" onclick="sendReport()">Send my result on WhatsApp</button>
+      </div>
+      <div class="next-card">
+        <h4>Talk it through</h4>
+        <p class="card-note">Prefer a conversation? Book a free 30-minute call to go through your result with Bidemi Oyedele.</p>
+        <button type="button" class="btn-wa ghost" onclick="talkIt()">Message Bidemi on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+  <p class="disclaimer-note">This self-assessment is provided by Salient Corporate Advisory Enterprises for general guidance only and does not constitute legal, governance or professional advice. Results are indicative and should be validated through a full diagnostic engagement.</p>
+</div>
+
+<script>
+const CATEGORIES = [{"name": "Delegation of Authority", "sub": "Whether authority limits are documented, not just assumed", "rec": "Formalise a written delegation-of-authority policy, approved and communicated across the management team."}, {"name": "Decision Rights & Documentation", "sub": "Whether key decisions are recorded, not just made", "rec": "Introduce a decision log or board/management minute process for material decisions."}, {"name": "Internal Controls & Risk", "sub": "Whether checks exist independent of any one individual", "rec": "Build segregation-of-duties controls into your highest-risk processes (payments, procurement, HR actions)."}, {"name": "Board / Management Role Clarity", "sub": "Whether oversight and execution are clearly separated", "rec": "Define a governance charter that separates board/advisory oversight from day-to-day management authority."}, {"name": "Institutional Credibility", "sub": "How ready you are for investor, lender or partner scrutiny", "rec": "Prepare a governance pack (policies, structure, controls) suitable for investor or institutional due diligence."}, {"name": "Founder-to-Management Transition", "sub": "How embedded governance is beyond the founder", "rec": "Build a succession and transition plan that keeps governance intact independent of any single individual."}];
+const QUESTIONS = [{"id": 1, "cat": 0, "text": "There is a written policy defining what each role can approve without higher sign-off."}, {"id": 2, "cat": 0, "text": "Authority limits are reviewed periodically, not fixed indefinitely by habit."}, {"id": 3, "cat": 0, "text": "Staff and managers are aware of the authority limits that apply to their role."}, {"id": 4, "cat": 0, "text": "Exceptions to authority limits require documented approval, not informal agreement."}, {"id": 5, "cat": 1, "text": "Major business decisions are recorded somewhere beyond someone's memory or WhatsApp."}, {"id": 6, "cat": 1, "text": "We could produce a record of who approved a significant decision from the last 12 months."}, {"id": 7, "cat": 1, "text": "Meetings involving key decisions have minutes or notes that are kept on file."}, {"id": 8, "cat": 1, "text": "Decisions affecting the business long-term are documented with the reasoning behind them."}, {"id": 9, "cat": 2, "text": "No single individual can both initiate and approve a payment without another check."}, {"id": 10, "cat": 2, "text": "Financial and HR-sensitive processes have more than one person involved before completion."}, {"id": 11, "cat": 2, "text": "We periodically review controls to catch errors or misuse before they become losses."}, {"id": 12, "cat": 2, "text": "Risk areas (fraud, compliance, data) have identified owners responsible for monitoring them."}, {"id": 13, "cat": 3, "text": "Advisors, board members or senior oversight figures are not involved in daily operational decisions."}, {"id": 14, "cat": 3, "text": "There is a clear line between who governs (sets direction, oversees) and who manages (executes)."}, {"id": 15, "cat": 3, "text": "Management reports regularly to an oversight body, even if informal (advisory board, family council, etc.)."}, {"id": 16, "cat": 3, "text": "Strategic decisions go through a defined review process before being finalised."}, {"id": 17, "cat": 4, "text": "We could pass a basic governance review from an investor or institutional partner today."}, {"id": 18, "cat": 4, "text": "Our financial and operational records are organised enough to support external due diligence."}, {"id": 19, "cat": 4, "text": "We have documented policies (not just informal practice) an outside party could review."}, {"id": 20, "cat": 4, "text": "Key business risks are identified and documented, not just managed reactively."}, {"id": 21, "cat": 5, "text": "The business would continue to run smoothly if the founder were unavailable for a month."}, {"id": 22, "cat": 5, "text": "There is an identified successor or transition plan for key leadership roles."}, {"id": 23, "cat": 5, "text": "Institutional knowledge is documented, not held only in the founder's or key staff's heads."}, {"id": 24, "cat": 5, "text": "Governance practices are followed consistently, not only when the founder is present."}];
+const STAGES = [{"max": 39, "label": "Governance Gaps", "desc": "Authority, oversight and controls are largely informal and personality-dependent. This is the highest-risk stage for founder-dependency and for institutional credibility with investors or partners."}, {"max": 59, "label": "Emerging Governance", "desc": "Some structures exist, but they're inconsistently applied and rarely documented. Governance currently depends more on individuals than on policy."}, {"max": 79, "label": "Developing Governance", "desc": "Core governance elements are in place. The focus now is documentation, consistency, and closing remaining control gaps."}, {"max": 100, "label": "Governance-Ready", "desc": "Your business has the oversight, controls and documentation to withstand institutional scrutiny. Focus shifts to maintaining and refining governance as you scale."}];
+
+let answered = {};
+let qIndex = 0;
+
+function render(){
+  const container = document.getElementById('assessment-screen');
+  let html = '';
+  let n = 1;
+  CATEGORIES.forEach((cat, ci) => {
+    html += `<div class="section-wrap"><div class="section-title"><span class="num">${ci+1}</span>${cat.name}</div><div class="section-sub">${cat.sub}</div>`;
+    QUESTIONS.filter(q=>q.cat===ci).forEach(q=>{
+      html += `<div class="card"><div class="q-text">${n}. ${q.text}</div><div class="scale">`;
+      const labels = ['Strongly Disagree','Disagree','Neutral','Agree','Strongly Agree'];
+      for(let v=1;v<=5;v++){
+        html += `<input type="radio" name="q${q.id}" id="q${q.id}_${v}" value="${v}" onchange="onAnswer(${q.id})"><label for="q${q.id}_${v}">${labels[v-1]}</label>`;
+      }
+      html += `</div></div>`;
+      n++;
+    });
+    html += `</div>`;
+  });
+  container.innerHTML = html + container.innerHTML.split('<div class="nav-row">')[1] ? container.innerHTML : '';
+}
+
+// Build sections is done server-side in Python for reliability; JS only wires interactivity below.
+function onAnswer(id){
+  const sel = document.querySelector(`input[name="q${id}"]:checked`);
+  if(sel) answered[id] = parseInt(sel.value);
+  const total = QUESTIONS.length;
+  const done = Object.keys(answered).length;
+  document.getElementById('progressFill').style.width = (done/total*100)+'%';
+  document.getElementById('submitBtn').disabled = done < total;
+}
+
+function showResults(){
+  document.getElementById('assessment-screen').style.display='none';
+  document.querySelector('.progress-bar').style.display='none';
+  document.getElementById('results-screen').style.display='block';
+  window.scrollTo(0,0);
+
+  const catScores = CATEGORIES.map((cat,ci)=>{
+    const qs = QUESTIONS.filter(q=>q.cat===ci);
+    const sum = qs.reduce((s,q)=>s+(answered[q.id]||0),0);
+    const pct = Math.round((sum/(qs.length*5))*100);
+    return {name:cat.name, pct, rec:cat.rec};
+  });
+  const overall = Math.round(catScores.reduce((s,c)=>s+c.pct,0)/catScores.length);
+
+  document.getElementById('scoreNum').textContent = overall+'%';
+  const circumference = 2*Math.PI*78;
+  const offset = circumference - (overall/100)*circumference;
+  document.getElementById('scoreCircle').style.strokeDashoffset = offset;
+
+  let stage = STAGES[STAGES.length-1];
+  for(const s of STAGES){ if(overall <= s.max){ stage = s; break; } }
+  document.getElementById('stageBadge').textContent = stage.label;
+  document.getElementById('stageDesc').textContent = stage.desc;
+
+  const colorFor = p => p>=80?'#32CACA':p>=60?'#2ab5b5':p>=40?'#f0c040':p>=20?'#e07030':'#d94040';
+  document.getElementById('barBlocks').innerHTML = catScores.map(c=>`
+    <div class="bar-block">
+      <div class="bar-label"><span>${c.name}</span><span>${c.pct}%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${c.pct}%;background:${colorFor(c.pct)}"></div></div>
+    </div>`).join('');
+
+  const weakest = [...catScores].sort((a,b)=>a.pct-b.pct).slice(0,3);
+  document.getElementById('recBlocks').innerHTML = weakest.map(c=>`
+    <div class="rec-card"><h4>${c.name} (${c.pct}%)</h4><p>${c.rec}</p></div>`).join('');
+  lastResult = {overall: overall, stage: stage.label, weakest: weakest};
+}
+
+let lastResult = null;
+function buildWa(text){ return 'https://wa.me/2348121542574?text=' + encodeURIComponent(text); }
+function sendReport(){
+  const name = document.getElementById('leadName').value.trim();
+  const company = document.getElementById('leadCompany').value.trim();
+  const role = document.getElementById('leadRole').value.trim();
+  const consent = document.getElementById('leadConsent').checked;
+  const msg = document.getElementById('leadMsg');
+  if(!name || !company){ msg.textContent = 'Please add your name and company so we can prepare your report.'; return; }
+  if(!consent){ msg.textContent = 'Please tick the box so we know we may reply to you.'; return; }
+  msg.textContent = '';
+  const r = lastResult;
+  const weak = r.weakest.map(function(w){ return w.name + ' (' + w.pct + '%)'; }).join(', ');
+  const text = 'Hello Bidemi, this is ' + name + (role ? ', ' + role : '') + ' at ' + company + '. I completed the Governance Readiness Check and scored ' + r.overall + '% (' + r.stage + '). Weakest areas: ' + weak + '. Please send me my full report.';
+  window.open(buildWa(text), '_blank');
+}
+function talkIt(){
+  const r = lastResult;
+  const text = 'Hello Bidemi, I completed the Governance Readiness Check and scored ' + r.overall + '% (' + r.stage + '). I would like a 30-minute conversation about the result.';
+  window.open(buildWa(text), '_blank');
+}
+
+// Inject question sections into DOM on load
+(function build(){
+  const container = document.getElementById('assessment-screen');
+  const navRow = container.querySelector('.nav-row');
+  let html = '';
+  let n = 1;
+  CATEGORIES.forEach((cat, ci) => {
+    html += `<div class="section-wrap"><div class="section-title"><span class="num">${ci+1}</span>${cat.name}</div><div class="section-sub">${cat.sub}</div>`;
+    QUESTIONS.filter(q=>q.cat===ci).forEach(q=>{
+      html += `<div class="card"><div class="q-text">${n}. ${q.text}</div><div class="scale">`;
+      const labels = ['Strongly Disagree','Disagree','Neutral','Agree','Strongly Agree'];
+      for(let v=1;v<=5;v++){
+        html += `<input type="radio" name="q${q.id}" id="q${q.id}_${v}" value="${v}" onchange="onAnswer(${q.id})"><label for="q${q.id}_${v}">${labels[v-1]}</label>`;
+      }
+      html += `</div></div>`;
+      n++;
+    });
+    html += `</div>`;
+  });
+  const wrapDiv = document.createElement('div');
+  wrapDiv.innerHTML = html;
+  container.insertBefore(wrapDiv, navRow.parentElement===container ? navRow : container.querySelector('.nav-row'));
+})();
+</script>
+
+</body>
+</html>
