@@ -1,289 +1,1150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Organisational Design & Decision Rights Diagnostic — Salient Corporate Advisory Enterprises</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-<style>
-:root{
-  --cyan:#32CACA; --azure:#32434B; --azure-deep:#1e2c32;
-  --cyan-light:rgba(50,202,202,0.12); --cyan-mid:rgba(50,202,202,0.25);
-  --white:#ffffff; --off:#f5f8f8; --light:#eaf3f3; --border:#d0e6e6;
-  --text:#1e2c32; --muted:#6b8a94; --card:#ffffff;
-  --shadow:0 2px 20px rgba(50,67,75,0.10);
-  --r1:#32CACA; --r2:#2ab5b5; --r3:#f0c040; --r4:#e07030; --r5:#d94040;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Outfit',sans-serif;background:var(--off);color:var(--text);min-height:100vh;overflow-x:hidden}
-.site-header{background:var(--azure);padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,0.18)}
-.logo-text h1{font-family:"Cormorant Garamond",serif;font-size:1.1rem;font-weight:700;color:#fff;line-height:1.1}
-.logo-text p{font-size:.66rem;font-weight:400;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
-.header-badge{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);background:rgba(50,202,202,.15);border:1px solid rgba(50,202,202,.3);border-radius:20px;padding:5px 14px;white-space:nowrap}
-.hero{background:linear-gradient(135deg,var(--azure-deep) 0%,var(--azure) 100%);padding:52px 40px 44px;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 110%,rgba(50,202,202,.18) 0%,transparent 70%);pointer-events:none}
-.hero-tag{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);background:rgba(50,202,202,.12);border:1px solid rgba(50,202,202,.3);border-radius:20px;padding:5px 16px;margin-bottom:18px}
-.hero h2{font-family:"Cormorant Garamond",serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:#fff;line-height:1.15;margin-bottom:14px;position:relative}
-.hero h2 em{color:var(--cyan);font-style:italic}
-.hero p{color:#c7dbdb;max-width:560px;margin:0 auto 26px;font-size:.95rem;line-height:1.6;position:relative}
-.hero-meta{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;position:relative}
-.hero-meta div{font-size:.78rem;color:#c7dbdb}
-.hero-meta strong{display:block;color:#fff;font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:700}
-.wrap{max-width:760px;margin:0 auto;padding:0 24px}
-.progress-bar{height:6px;background:var(--light);position:sticky;top:76px;z-index:90}
-.progress-fill{height:100%;background:var(--cyan);width:0%;transition:width .3s ease}
-#assessment-screen{padding:44px 0 70px}
-.section-wrap{margin-bottom:38px}
-.section-title{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:700;color:var(--azure);margin-bottom:4px;display:flex;align-items:center;gap:10px}
-.section-title .num{background:var(--cyan);color:#fff;width:26px;height:26px;border-radius:50%;font-family:'Outfit';font-size:.78rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.section-sub{color:var(--muted);font-size:.85rem;margin-bottom:18px;margin-left:36px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:14px;box-shadow:var(--shadow)}
-.q-text{font-size:.95rem;font-weight:500;color:var(--text);margin-bottom:14px;line-height:1.5}
-.scale{display:flex;gap:8px;flex-wrap:wrap}
-.scale label{flex:1;min-width:88px;text-align:center;border:1.5px solid var(--border);border-radius:8px;padding:10px 6px;font-size:.72rem;color:var(--muted);cursor:pointer;transition:.15s;font-weight:500}
-.scale input{display:none}
-.scale input:checked + label{background:var(--cyan);border-color:var(--cyan);color:#fff}
-.scale label:hover{border-color:var(--cyan)}
-.nav-row{display:flex;justify-content:center;margin-top:30px}
-.btn{background:var(--azure);color:#fff;border:none;padding:15px 34px;border-radius:30px;font-family:'Outfit';font-weight:600;font-size:.9rem;cursor:pointer;transition:.2s;letter-spacing:.02em}
-.btn:hover{background:var(--cyan);color:var(--azure-deep)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-#results-screen{display:none;padding:50px 0 80px}
-.score-hero{text-align:center;margin-bottom:44px}
-.score-ring{width:180px;height:180px;margin:0 auto 20px;position:relative}
-.score-ring svg{transform:rotate(-90deg)}
-.score-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.score-num strong{font-family:"Cormorant Garamond",serif;font-size:2.6rem;color:var(--azure);line-height:1}
-.score-num span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.stage-badge{display:inline-block;background:var(--cyan-light);border:1px solid var(--cyan-mid);color:var(--azure);font-weight:600;padding:8px 20px;border-radius:20px;font-size:.85rem;margin-bottom:12px}
-.stage-desc{max-width:520px;margin:0 auto;color:var(--muted);font-size:.9rem;line-height:1.6}
-.bar-block{margin-bottom:18px}
-.bar-label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:500;margin-bottom:6px;color:var(--text)}
-.bar-track{height:10px;background:var(--light);border-radius:6px;overflow:hidden}
-.bar-fill{height:100%;border-radius:6px;transition:width 1s ease}
-.rec-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-top:12px;border-left:4px solid var(--cyan)}
-.rec-card h4{font-family:"Cormorant Garamond",serif;font-size:1.1rem;color:var(--azure);margin-bottom:6px}
-.rec-card p{font-size:.85rem;color:var(--muted);line-height:1.55}
-.cta-block{background:linear-gradient(135deg,var(--azure-deep),var(--azure));border-radius:16px;padding:36px 32px;text-align:center;margin-top:40px}
-.cta-block h3{font-family:"Cormorant Garamond",serif;color:#fff;font-size:1.5rem;margin-bottom:10px}
-.cta-block p{color:#c7dbdb;font-size:.88rem;margin-bottom:22px;max-width:440px;margin-left:auto;margin-right:auto}
-.cta-btn{background:var(--cyan);color:var(--azure-deep);padding:14px 30px;border-radius:30px;font-weight:600;font-size:.88rem;display:inline-block;text-decoration:none}
-.next-intro{max-width:460px;margin:0 auto 24px}
-.next-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;text-align:left}
-.next-card{background:#fff;border-radius:12px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
-.next-card h4{font-family:"Cormorant Garamond",serif;font-size:1.25rem;color:var(--azure);line-height:1.2}
-.next-card p.card-note{color:var(--muted);font-size:.8rem;line-height:1.5;margin:0;max-width:none}
-.next-card label{font-size:.72rem;font-weight:600;color:var(--azure);display:block;margin-bottom:4px}
-.next-card input[type=text]{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-family:'Outfit',sans-serif;font-size:.88rem;color:var(--text);background:var(--off)}
-.next-card input[type=text]:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
-.next-card label.consent{display:flex;gap:10px;align-items:flex-start;font-size:.74rem;font-weight:400;color:var(--muted);line-height:1.45;margin:0}
-.consent input{margin-top:2px;accent-color:#2ab5b5}
-.lead-msg{min-height:1.1em;font-size:.76rem;color:#b3392f;margin:0}
-.btn-wa{background:var(--cyan);color:var(--azure-deep);border:none;padding:13px 22px;border-radius:30px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.88rem;cursor:pointer;margin-top:auto}
-.btn-wa:hover{background:#27b8b8}
-.btn-wa.ghost{background:transparent;border:1.5px solid var(--azure);color:var(--azure)}
-.btn-wa.ghost:hover{background:var(--azure);color:#fff}
-@media(max-width:700px){.next-grid{grid-template-columns:1fr}}
-.disclaimer-note{max-width:520px;margin:26px auto 0;font-size:.72rem;color:var(--muted);text-align:center;line-height:1.6}
-h3.results-title{text-align:center;font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--azure);margin:44px 0 20px}
-@media(max-width:640px){.site-header{padding:14px 18px}.hero{padding:40px 18px 34px}.section-sub{margin-left:0}.scale{gap:6px}.scale label{min-width:60px;font-size:.62rem;padding:8px 4px}}
-</style>
-</head>
-<body>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>
+			Organisational Design & Decision Rights Diagnostic — Salient
+			Corporate Advisory Enterprises
+		</title>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			:root {
+				--cyan: #32caca;
+				--azure: #32434b;
+				--azure-deep: #1e2c32;
+				--cyan-light: rgba(50, 202, 202, 0.12);
+				--cyan-mid: rgba(50, 202, 202, 0.25);
+				--white: #ffffff;
+				--off: #f5f8f8;
+				--light: #eaf3f3;
+				--border: #d0e6e6;
+				--text: #1e2c32;
+				--muted: #6b8a94;
+				--card: #ffffff;
+				--shadow: 0 2px 20px rgba(50, 67, 75, 0.1);
+				--r1: #32caca;
+				--r2: #2ab5b5;
+				--r3: #f0c040;
+				--r4: #e07030;
+				--r5: #d94040;
+			}
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+			html {
+				scroll-behavior: smooth;
+			}
+			body {
+				font-family: "Outfit", sans-serif;
+				background: var(--off);
+				color: var(--text);
+				min-height: 100vh;
+				overflow-x: hidden;
+			}
+			.site-header {
+				background: var(--azure);
+				padding: 16px 40px;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 20px;
+				position: sticky;
+				top: 0;
+				z-index: 100;
+				box-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
+			}
+			.logo-text h1 {
+				font-family: "Cormorant Garamond", serif;
+				font-size: 1.1rem;
+				font-weight: 700;
+				color: #fff;
+				line-height: 1.1;
+			}
+			.logo-text p {
+				font-size: 0.66rem;
+				font-weight: 400;
+				color: var(--cyan);
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				margin-top: 2px;
+			}
+			.header-badge {
+				font-size: 0.7rem;
+				font-weight: 600;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--cyan);
+				background: rgba(50, 202, 202, 0.15);
+				border: 1px solid rgba(50, 202, 202, 0.3);
+				border-radius: 20px;
+				padding: 5px 14px;
+				white-space: nowrap;
+			}
+			.hero {
+				background: linear-gradient(
+					135deg,
+					var(--azure-deep) 0%,
+					var(--azure) 100%
+				);
+				padding: 52px 40px 44px;
+				text-align: center;
+				position: relative;
+				overflow: hidden;
+			}
+			.hero::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: radial-gradient(
+					ellipse 70% 60% at 50% 110%,
+					rgba(50, 202, 202, 0.18) 0%,
+					transparent 70%
+				);
+				pointer-events: none;
+			}
+			.hero-tag {
+				display: inline-block;
+				font-size: 0.68rem;
+				font-weight: 600;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--cyan);
+				background: rgba(50, 202, 202, 0.12);
+				border: 1px solid rgba(50, 202, 202, 0.3);
+				border-radius: 20px;
+				padding: 5px 16px;
+				margin-bottom: 18px;
+			}
+			.hero h2 {
+				font-family: "Cormorant Garamond", serif;
+				font-size: clamp(1.8rem, 4vw, 2.8rem);
+				font-weight: 700;
+				color: #fff;
+				line-height: 1.15;
+				margin-bottom: 14px;
+				position: relative;
+			}
+			.hero h2 em {
+				color: var(--cyan);
+				font-style: italic;
+			}
+			.hero p {
+				color: #c7dbdb;
+				max-width: 560px;
+				margin: 0 auto 26px;
+				font-size: 0.95rem;
+				line-height: 1.6;
+				position: relative;
+			}
+			.hero-meta {
+				display: flex;
+				gap: 26px;
+				justify-content: center;
+				flex-wrap: wrap;
+				position: relative;
+			}
+			.hero-meta div {
+				font-size: 0.78rem;
+				color: #c7dbdb;
+			}
+			.hero-meta strong {
+				display: block;
+				color: #fff;
+				font-family: "Cormorant Garamond", serif;
+				font-size: 1.5rem;
+				font-weight: 700;
+			}
+			.wrap {
+				max-width: 760px;
+				margin: 0 auto;
+				padding: 0 24px;
+			}
+			.progress-bar {
+				height: 6px;
+				background: var(--light);
+				position: sticky;
+				top: 76px;
+				z-index: 90;
+			}
+			.progress-fill {
+				height: 100%;
+				background: var(--cyan);
+				width: 0%;
+				transition: width 0.3s ease;
+			}
+			#assessment-screen {
+				padding: 44px 0 70px;
+			}
+			.section-wrap {
+				margin-bottom: 38px;
+			}
+			.section-title {
+				font-family: "Cormorant Garamond", serif;
+				font-size: 1.35rem;
+				font-weight: 700;
+				color: var(--azure);
+				margin-bottom: 4px;
+				display: flex;
+				align-items: center;
+				gap: 10px;
+			}
+			.section-title .num {
+				background: var(--cyan);
+				color: #fff;
+				width: 26px;
+				height: 26px;
+				border-radius: 50%;
+				font-family: "Outfit";
+				font-size: 0.78rem;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-shrink: 0;
+			}
+			.section-sub {
+				color: var(--muted);
+				font-size: 0.85rem;
+				margin-bottom: 18px;
+				margin-left: 36px;
+			}
+			.card {
+				background: var(--card);
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				padding: 22px 24px;
+				margin-bottom: 14px;
+				box-shadow: var(--shadow);
+			}
+			.q-text {
+				font-size: 0.95rem;
+				font-weight: 500;
+				color: var(--text);
+				margin-bottom: 14px;
+				line-height: 1.5;
+			}
+			.scale {
+				display: flex;
+				gap: 8px;
+				flex-wrap: wrap;
+			}
+			.scale label {
+				flex: 1;
+				min-width: 88px;
+				text-align: center;
+				border: 1.5px solid var(--border);
+				border-radius: 8px;
+				padding: 10px 6px;
+				font-size: 0.72rem;
+				color: var(--muted);
+				cursor: pointer;
+				transition: 0.15s;
+				font-weight: 500;
+			}
+			.scale input {
+				display: none;
+			}
+			.scale input:checked + label {
+				background: var(--cyan);
+				border-color: var(--cyan);
+				color: #fff;
+			}
+			.scale label:hover {
+				border-color: var(--cyan);
+			}
+			.nav-row {
+				display: flex;
+				justify-content: center;
+				margin-top: 30px;
+			}
+			.btn {
+				background: var(--azure);
+				color: #fff;
+				border: none;
+				padding: 15px 34px;
+				border-radius: 30px;
+				font-family: "Outfit";
+				font-weight: 600;
+				font-size: 0.9rem;
+				cursor: pointer;
+				transition: 0.2s;
+				letter-spacing: 0.02em;
+			}
+			.btn:hover {
+				background: var(--cyan);
+				color: var(--azure-deep);
+			}
+			.btn:disabled {
+				opacity: 0.4;
+				cursor: not-allowed;
+			}
+			#results-screen {
+				display: none;
+				padding: 50px 0 80px;
+			}
+			.score-hero {
+				text-align: center;
+				margin-bottom: 44px;
+			}
+			.score-ring {
+				width: 180px;
+				height: 180px;
+				margin: 0 auto 20px;
+				position: relative;
+			}
+			.score-ring svg {
+				transform: rotate(-90deg);
+			}
+			.score-num {
+				position: absolute;
+				inset: 0;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+			}
+			.score-num strong {
+				font-family: "Cormorant Garamond", serif;
+				font-size: 2.6rem;
+				color: var(--azure);
+				line-height: 1;
+			}
+			.score-num span {
+				font-size: 0.7rem;
+				color: var(--muted);
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+			}
+			.stage-badge {
+				display: inline-block;
+				background: var(--cyan-light);
+				border: 1px solid var(--cyan-mid);
+				color: var(--azure);
+				font-weight: 600;
+				padding: 8px 20px;
+				border-radius: 20px;
+				font-size: 0.85rem;
+				margin-bottom: 12px;
+			}
+			.stage-desc {
+				max-width: 520px;
+				margin: 0 auto;
+				color: var(--muted);
+				font-size: 0.9rem;
+				line-height: 1.6;
+			}
+			.bar-block {
+				margin-bottom: 18px;
+			}
+			.bar-label {
+				display: flex;
+				justify-content: space-between;
+				font-size: 0.82rem;
+				font-weight: 500;
+				margin-bottom: 6px;
+				color: var(--text);
+			}
+			.bar-track {
+				height: 10px;
+				background: var(--light);
+				border-radius: 6px;
+				overflow: hidden;
+			}
+			.bar-fill {
+				height: 100%;
+				border-radius: 6px;
+				transition: width 1s ease;
+			}
+			.rec-card {
+				background: var(--card);
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				padding: 20px 22px;
+				margin-top: 12px;
+				border-left: 4px solid var(--cyan);
+			}
+			.rec-card h4 {
+				font-family: "Cormorant Garamond", serif;
+				font-size: 1.1rem;
+				color: var(--azure);
+				margin-bottom: 6px;
+			}
+			.rec-card p {
+				font-size: 0.85rem;
+				color: var(--muted);
+				line-height: 1.55;
+			}
+			.cta-block {
+				background: linear-gradient(
+					135deg,
+					var(--azure-deep),
+					var(--azure)
+				);
+				border-radius: 16px;
+				padding: 36px 32px;
+				text-align: center;
+				margin-top: 40px;
+			}
+			.cta-block h3 {
+				font-family: "Cormorant Garamond", serif;
+				color: #fff;
+				font-size: 1.5rem;
+				margin-bottom: 10px;
+			}
+			.cta-block p {
+				color: #c7dbdb;
+				font-size: 0.88rem;
+				margin-bottom: 22px;
+				max-width: 440px;
+				margin-left: auto;
+				margin-right: auto;
+			}
+			.cta-btn {
+				background: var(--cyan);
+				color: var(--azure-deep);
+				padding: 14px 30px;
+				border-radius: 30px;
+				font-weight: 600;
+				font-size: 0.88rem;
+				display: inline-block;
+				text-decoration: none;
+			}
+			.next-intro {
+				max-width: 460px;
+				margin: 0 auto 24px;
+			}
+			.next-grid {
+				display: grid;
+				grid-template-columns: 1.2fr 1fr;
+				gap: 16px;
+				text-align: left;
+			}
+			.next-card {
+				background: #fff;
+				border-radius: 12px;
+				padding: 22px 22px 24px;
+				display: flex;
+				flex-direction: column;
+				gap: 12px;
+			}
+			.next-card h4 {
+				font-family: "Cormorant Garamond", serif;
+				font-size: 1.25rem;
+				color: var(--azure);
+				line-height: 1.2;
+			}
+			.next-card p.card-note {
+				color: var(--muted);
+				font-size: 0.8rem;
+				line-height: 1.5;
+				margin: 0;
+				max-width: none;
+			}
+			.next-card label {
+				font-size: 0.72rem;
+				font-weight: 600;
+				color: var(--azure);
+				display: block;
+				margin-bottom: 4px;
+			}
+			.next-card input[type="text"] {
+				width: 100%;
+				border: 1.5px solid var(--border);
+				border-radius: 8px;
+				padding: 10px 12px;
+				font-family: "Outfit", sans-serif;
+				font-size: 0.88rem;
+				color: var(--text);
+				background: var(--off);
+			}
+			.next-card input[type="text"]:focus {
+				outline: 2px solid var(--cyan);
+				outline-offset: 1px;
+				border-color: var(--cyan);
+			}
+			.next-card label.consent {
+				display: flex;
+				gap: 10px;
+				align-items: flex-start;
+				font-size: 0.74rem;
+				font-weight: 400;
+				color: var(--muted);
+				line-height: 1.45;
+				margin: 0;
+			}
+			.consent input {
+				margin-top: 2px;
+				accent-color: #2ab5b5;
+			}
+			.lead-msg {
+				min-height: 1.1em;
+				font-size: 0.76rem;
+				color: #b3392f;
+				margin: 0;
+			}
+			.btn-wa {
+				background: var(--cyan);
+				color: var(--azure-deep);
+				border: none;
+				padding: 13px 22px;
+				border-radius: 30px;
+				font-family: "Outfit", sans-serif;
+				font-weight: 600;
+				font-size: 0.88rem;
+				cursor: pointer;
+				margin-top: auto;
+			}
+			.btn-wa:hover {
+				background: #27b8b8;
+			}
+			.btn-wa.ghost {
+				background: transparent;
+				border: 1.5px solid var(--azure);
+				color: var(--azure);
+			}
+			.btn-wa.ghost:hover {
+				background: var(--azure);
+				color: #fff;
+			}
+			@media (max-width: 700px) {
+				.next-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+			.disclaimer-note {
+				max-width: 520px;
+				margin: 26px auto 0;
+				font-size: 0.72rem;
+				color: var(--muted);
+				text-align: center;
+				line-height: 1.6;
+			}
+			h3.results-title {
+				text-align: center;
+				font-family: "Cormorant Garamond", serif;
+				font-size: 1.3rem;
+				color: var(--azure);
+				margin: 44px 0 20px;
+			}
+			@media (max-width: 640px) {
+				.site-header {
+					padding: 14px 18px;
+				}
+				.hero {
+					padding: 40px 18px 34px;
+				}
+				.section-sub {
+					margin-left: 0;
+				}
+				.scale {
+					gap: 6px;
+				}
+				.scale label {
+					min-width: 60px;
+					font-size: 0.62rem;
+					padding: 8px 4px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<form
+			name="org-design-lead"
+			method="POST"
+			data-netlify="true"
+			netlify-honeypot="bot-field"
+			hidden
+		>
+			<input type="hidden" name="form-name" value="org-design-lead" />
+			<input name="bot-field" />
+			<input name="name" />
+			<input name="company" />
+			<input name="role" />
+			<input name="score" />
+			<input name="stage" />
+			<input name="weakest_areas" />
+		</form>
 
-<header class="site-header">
-  <div class="logo-text">
-    <h1>Salient Corporate Advisory</h1>
-    <p>HR &middot; Organisation &middot; Governance</p>
-  </div>
-  <div class="header-badge">ORGANISATIONAL INFRASTRUCTURE</div>
-</header>
+		<header class="site-header">
+			<div class="logo-text">
+				<h1>Salient Corporate Advisory</h1>
+				<p>HR &middot; Organisation &middot; Governance</p>
+			</div>
+			<div class="header-badge">ORGANISATIONAL INFRASTRUCTURE</div>
+		</header>
 
-<div class="hero">
-  <div class="hero-tag">Free Diagnostic Tool</div>
-  <h2>Organisational Design &amp; <em>Decision Rights</em> Diagnostic</h2>
-  <p>A structured assessment of how decisions actually move through your business — and how far your organisation has moved beyond founder-dependent management.</p>
-  <div class="hero-meta">
-    <div><strong>24</strong>Questions</div>
-    <div><strong>8</strong>Minutes</div>
-    <div><strong>6</strong>Categories</div>
-  </div>
-</div>
+		<div class="hero">
+			<div class="hero-tag">Free Diagnostic Tool</div>
+			<h2>
+				Organisational Design &amp; <em>Decision Rights</em> Diagnostic
+			</h2>
+			<p>
+				A structured assessment of how decisions actually move through
+				your business — and how far your organisation has moved beyond
+				founder-dependent management.
+			</p>
+			<div class="hero-meta">
+				<div><strong>24</strong>Questions</div>
+				<div><strong>8</strong>Minutes</div>
+				<div><strong>6</strong>Categories</div>
+			</div>
+		</div>
 
-<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+		<div class="progress-bar">
+			<div class="progress-fill" id="progressFill"></div>
+		</div>
 
-<div id="assessment-screen" class="wrap">
+		<div id="assessment-screen" class="wrap">
+			<div class="nav-row">
+				<button
+					class="btn"
+					id="submitBtn"
+					onclick="showResults()"
+					disabled
+				>
+					See My Results →
+				</button>
+			</div>
+		</div>
 
-  <div class="nav-row">
-    <button class="btn" id="submitBtn" onclick="showResults()" disabled>See My Results →</button>
-  </div>
-</div>
+		<div id="results-screen" class="wrap">
+			<div class="score-hero">
+				<div class="score-ring">
+					<svg width="180" height="180">
+						<circle
+							cx="90"
+							cy="90"
+							r="78"
+							stroke="#eaf3f3"
+							stroke-width="14"
+							fill="none"
+						/>
+						<circle
+							id="scoreCircle"
+							cx="90"
+							cy="90"
+							r="78"
+							stroke="#32CACA"
+							stroke-width="14"
+							fill="none"
+							stroke-linecap="round"
+							stroke-dasharray="490"
+							stroke-dashoffset="490"
+						/>
+					</svg>
+					<div class="score-num">
+						<strong id="scoreNum">0%</strong
+						><span>Overall Score</span>
+					</div>
+				</div>
+				<div class="stage-badge" id="stageBadge">—</div>
+				<p class="stage-desc" id="stageDesc"></p>
+			</div>
 
-<div id="results-screen" class="wrap">
-  <div class="score-hero">
-    <div class="score-ring">
-      <svg width="180" height="180">
-        <circle cx="90" cy="90" r="78" stroke="#eaf3f3" stroke-width="14" fill="none"/>
-        <circle id="scoreCircle" cx="90" cy="90" r="78" stroke="#32CACA" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="490"/>
-      </svg>
-      <div class="score-num"><strong id="scoreNum">0%</strong><span>Overall Score</span></div>
-    </div>
-    <div class="stage-badge" id="stageBadge">—</div>
-    <p class="stage-desc" id="stageDesc"></p>
-  </div>
+			<h3 class="results-title">Category Breakdown</h3>
+			<div id="barBlocks"></div>
 
-  <h3 class="results-title">Category Breakdown</h3>
-  <div id="barBlocks"></div>
+			<h3 class="results-title">Where To Focus Next</h3>
+			<div id="recBlocks"></div>
 
-  <h3 class="results-title">Where To Focus Next</h3>
-  <div id="recBlocks"></div>
+			<div class="cta-block">
+				<h3>What would you like to do with this result?</h3>
+				<p class="next-intro">
+					Choose the way that suits you. Nothing is sent until you
+					press a button, and you send the message yourself from your
+					own WhatsApp.
+				</p>
+				<div class="next-grid">
+					<div class="next-card">
+						<h4>Get my full report on WhatsApp</h4>
+						<p class="card-note">
+							A short written note on your three weakest areas and
+							where to start. No call needed.
+						</p>
+						<div>
+							<label for="leadName">Your name</label
+							><input
+								type="text"
+								id="leadName"
+								autocomplete="name"
+							/>
+						</div>
+						<div>
+							<label for="leadCompany">Company</label
+							><input
+								type="text"
+								id="leadCompany"
+								autocomplete="organization"
+							/>
+						</div>
+						<div>
+							<label for="leadRole">Your role (optional)</label
+							><input
+								type="text"
+								id="leadRole"
+								autocomplete="organization-title"
+							/>
+						</div>
+						<label class="consent" for="leadConsent"
+							><input type="checkbox" id="leadConsent" /><span
+								>I agree that Salient Corporate Advisory
+								Enterprises may reply to me on WhatsApp about my
+								result.</span
+							></label
+						>
+						<p class="lead-msg" id="leadMsg" role="alert"></p>
+						<button
+							type="button"
+							class="btn-wa"
+							onclick="sendReport()"
+						>
+							Send my result on WhatsApp
+						</button>
+					</div>
+					<div class="next-card">
+						<h4>Talk it through</h4>
+						<p class="card-note">
+							Prefer a conversation? Book a free 30-minute call to
+							go through your result with Bidemi Oyedele.
+						</p>
+						<button
+							type="button"
+							class="btn-wa ghost"
+							onclick="talkIt()"
+						>
+							Message Bidemi on WhatsApp
+						</button>
+					</div>
+				</div>
+			</div>
+			<p class="disclaimer-note">
+				This self-assessment is provided by Salient Corporate Advisory
+				Enterprises for general guidance only and does not constitute
+				organisational, legal or professional advice. Results are
+				indicative and should be validated through a full diagnostic
+				engagement.
+			</p>
+		</div>
 
-  <div class="cta-block">
-    <h3>What would you like to do with this result?</h3>
-    <p class="next-intro">Choose the way that suits you. Nothing is sent until you press a button, and you send the message yourself from your own WhatsApp.</p>
-    <div class="next-grid">
-      <div class="next-card">
-        <h4>Get my full report on WhatsApp</h4>
-        <p class="card-note">A short written note on your three weakest areas and where to start. No call needed.</p>
-        <div><label for="leadName">Your name</label><input type="text" id="leadName" autocomplete="name"></div>
-        <div><label for="leadCompany">Company</label><input type="text" id="leadCompany" autocomplete="organization"></div>
-        <div><label for="leadRole">Your role (optional)</label><input type="text" id="leadRole" autocomplete="organization-title"></div>
-        <label class="consent" for="leadConsent"><input type="checkbox" id="leadConsent"><span>I agree that Salient Corporate Advisory Enterprises may reply to me on WhatsApp about my result.</span></label>
-        <p class="lead-msg" id="leadMsg" role="alert"></p>
-        <button type="button" class="btn-wa" onclick="sendReport()">Send my result on WhatsApp</button>
-      </div>
-      <div class="next-card">
-        <h4>Talk it through</h4>
-        <p class="card-note">Prefer a conversation? Book a free 30-minute call to go through your result with Bidemi Oyedele.</p>
-        <button type="button" class="btn-wa ghost" onclick="talkIt()">Message Bidemi on WhatsApp</button>
-      </div>
-    </div>
-  </div>
-  <p class="disclaimer-note">This self-assessment is provided by Salient Corporate Advisory Enterprises for general guidance only and does not constitute organisational, legal or professional advice. Results are indicative and should be validated through a full diagnostic engagement.</p>
-</div>
+		<script>
+			const CATEGORIES = [
+				{
+					name: "Decision Rights & Delegation",
+					sub: "Who actually has authority to decide, and at what threshold",
+					rec: "Document a formal delegation-of-authority matrix \u2014 who can approve what, up to what value, without founder sign-off.",
+				},
+				{
+					name: "Role & Reporting Clarity",
+					sub: "Whether roles, functions and reporting lines match how work really flows",
+					rec: "Map current reporting lines against actual workflow and close the gaps between the org chart and reality.",
+				},
+				{
+					name: "Management Layer Effectiveness",
+					sub: "Whether your managers manage, or simply relay decisions upward",
+					rec: "Rebuild manager KPIs and appraisal criteria so managers are rewarded for deciding, not just for escalating well.",
+				},
+				{
+					name: "Founder Dependency",
+					sub: "How much of the business still routes through you personally",
+					rec: "Identify your top 10 recurring personal decisions and build a delegation plan to remove yourself from each within 90 days.",
+				},
+				{
+					name: "Accountability Systems",
+					sub: "Whether outcomes have a clearly named owner",
+					rec: "Introduce a RACI-style accountability framework for your core business processes.",
+				},
+				{
+					name: "Organisational Complexity Fit",
+					sub: "Whether your structure has kept pace with your growth",
+					rec: "Run a structural review against headcount, revenue and market complexity to right-size the organisation design.",
+				},
+			];
+			const QUESTIONS = [
+				{
+					id: 1,
+					cat: 0,
+					text: "Decisions below a defined value can be approved without reaching me.",
+				},
+				{
+					id: 2,
+					cat: 0,
+					text: "There is a documented list of who can approve what, and up to what amount.",
+				},
+				{
+					id: 3,
+					cat: 0,
+					text: "My managers rarely need my sign-off for routine operational decisions.",
+				},
+				{
+					id: 4,
+					cat: 0,
+					text: "Financial approval limits are clearly assigned by role, not by trust in an individual.",
+				},
+				{
+					id: 5,
+					cat: 1,
+					text: "Every employee can clearly state who they report to and why.",
+				},
+				{
+					id: 6,
+					cat: 1,
+					text: "Job titles reflect the actual scope of responsibility, not just seniority.",
+				},
+				{
+					id: 7,
+					cat: 1,
+					text: "Departments have clearly defined boundaries with minimal overlap or confusion.",
+				},
+				{
+					id: 8,
+					cat: 1,
+					text: "New hires understand their reporting line and role scope within their first week.",
+				},
+				{
+					id: 9,
+					cat: 2,
+					text: "My managers make final calls on issues within their remit without checking with me first.",
+				},
+				{
+					id: 10,
+					cat: 2,
+					text: "Manager performance is measured on decisions made, not just tasks completed.",
+				},
+				{
+					id: 11,
+					cat: 2,
+					text: "When a manager makes a wrong call, the response is coaching, not simply reversing it.",
+				},
+				{
+					id: 12,
+					cat: 2,
+					text: "Managers regularly resolve cross-functional issues without escalating to me.",
+				},
+				{
+					id: 13,
+					cat: 3,
+					text: "The business could operate for two weeks without my day-to-day input.",
+				},
+				{
+					id: 14,
+					cat: 3,
+					text: "Key client or vendor relationships are not solely dependent on me personally.",
+				},
+				{
+					id: 15,
+					cat: 3,
+					text: "I am rarely the only person who can approve a hire, spend, or major decision.",
+				},
+				{
+					id: 16,
+					cat: 3,
+					text: "My calendar is not dominated by approvals that a manager could reasonably make.",
+				},
+				{
+					id: 17,
+					cat: 4,
+					text: "Every major process has one clearly named owner, not a shared or unclear owner.",
+				},
+				{
+					id: 18,
+					cat: 4,
+					text: "When something goes wrong, we can quickly identify who was responsible for that decision.",
+				},
+				{
+					id: 19,
+					cat: 4,
+					text: "Performance reviews reference specific decisions and outcomes an employee owned.",
+				},
+				{
+					id: 20,
+					cat: 4,
+					text: "Cross-functional projects have a single accountable lead, not joint ownership.",
+				},
+				{
+					id: 21,
+					cat: 5,
+					text: "Our management layers match the actual complexity of what we do, not just headcount.",
+				},
+				{
+					id: 22,
+					cat: 5,
+					text: "We have added structure deliberately, not just in reaction to a crisis.",
+				},
+				{
+					id: 23,
+					cat: 5,
+					text: "Our current structure could support the next stage of growth without a redesign.",
+				},
+				{
+					id: 24,
+					cat: 5,
+					text: "Roles are reviewed periodically to ensure they still fit how the business actually runs.",
+				},
+			];
+			const STAGES = [
+				{
+					max: 39,
+					label: "Founder-Dependent",
+					desc: "Most decisions still route through you personally. Structure exists mostly on paper \u2014 the business runs on your direct involvement, which caps how fast and how far it can scale.",
+				},
+				{
+					max: 59,
+					label: "Transitioning",
+					desc: "Some delegation is happening, but it's inconsistent. Managers have titles but not always real decision rights, and accountability is unevenly distributed.",
+				},
+				{
+					max: 79,
+					label: "Structured",
+					desc: "Decision rights and reporting lines are reasonably clear. The next step is tightening accountability and making sure structure keeps pace as you continue to grow.",
+				},
+				{
+					max: 100,
+					label: "Institutionalised",
+					desc: "Your organisation runs on defined structure rather than founder presence. Focus now shifts to refining governance and preparing for the next stage of scale.",
+				},
+			];
 
-<script>
-const CATEGORIES = [{"name": "Decision Rights & Delegation", "sub": "Who actually has authority to decide, and at what threshold", "rec": "Document a formal delegation-of-authority matrix \u2014 who can approve what, up to what value, without founder sign-off."}, {"name": "Role & Reporting Clarity", "sub": "Whether roles, functions and reporting lines match how work really flows", "rec": "Map current reporting lines against actual workflow and close the gaps between the org chart and reality."}, {"name": "Management Layer Effectiveness", "sub": "Whether your managers manage, or simply relay decisions upward", "rec": "Rebuild manager KPIs and appraisal criteria so managers are rewarded for deciding, not just for escalating well."}, {"name": "Founder Dependency", "sub": "How much of the business still routes through you personally", "rec": "Identify your top 10 recurring personal decisions and build a delegation plan to remove yourself from each within 90 days."}, {"name": "Accountability Systems", "sub": "Whether outcomes have a clearly named owner", "rec": "Introduce a RACI-style accountability framework for your core business processes."}, {"name": "Organisational Complexity Fit", "sub": "Whether your structure has kept pace with your growth", "rec": "Run a structural review against headcount, revenue and market complexity to right-size the organisation design."}];
-const QUESTIONS = [{"id": 1, "cat": 0, "text": "Decisions below a defined value can be approved without reaching me."}, {"id": 2, "cat": 0, "text": "There is a documented list of who can approve what, and up to what amount."}, {"id": 3, "cat": 0, "text": "My managers rarely need my sign-off for routine operational decisions."}, {"id": 4, "cat": 0, "text": "Financial approval limits are clearly assigned by role, not by trust in an individual."}, {"id": 5, "cat": 1, "text": "Every employee can clearly state who they report to and why."}, {"id": 6, "cat": 1, "text": "Job titles reflect the actual scope of responsibility, not just seniority."}, {"id": 7, "cat": 1, "text": "Departments have clearly defined boundaries with minimal overlap or confusion."}, {"id": 8, "cat": 1, "text": "New hires understand their reporting line and role scope within their first week."}, {"id": 9, "cat": 2, "text": "My managers make final calls on issues within their remit without checking with me first."}, {"id": 10, "cat": 2, "text": "Manager performance is measured on decisions made, not just tasks completed."}, {"id": 11, "cat": 2, "text": "When a manager makes a wrong call, the response is coaching, not simply reversing it."}, {"id": 12, "cat": 2, "text": "Managers regularly resolve cross-functional issues without escalating to me."}, {"id": 13, "cat": 3, "text": "The business could operate for two weeks without my day-to-day input."}, {"id": 14, "cat": 3, "text": "Key client or vendor relationships are not solely dependent on me personally."}, {"id": 15, "cat": 3, "text": "I am rarely the only person who can approve a hire, spend, or major decision."}, {"id": 16, "cat": 3, "text": "My calendar is not dominated by approvals that a manager could reasonably make."}, {"id": 17, "cat": 4, "text": "Every major process has one clearly named owner, not a shared or unclear owner."}, {"id": 18, "cat": 4, "text": "When something goes wrong, we can quickly identify who was responsible for that decision."}, {"id": 19, "cat": 4, "text": "Performance reviews reference specific decisions and outcomes an employee owned."}, {"id": 20, "cat": 4, "text": "Cross-functional projects have a single accountable lead, not joint ownership."}, {"id": 21, "cat": 5, "text": "Our management layers match the actual complexity of what we do, not just headcount."}, {"id": 22, "cat": 5, "text": "We have added structure deliberately, not just in reaction to a crisis."}, {"id": 23, "cat": 5, "text": "Our current structure could support the next stage of growth without a redesign."}, {"id": 24, "cat": 5, "text": "Roles are reviewed periodically to ensure they still fit how the business actually runs."}];
-const STAGES = [{"max": 39, "label": "Founder-Dependent", "desc": "Most decisions still route through you personally. Structure exists mostly on paper \u2014 the business runs on your direct involvement, which caps how fast and how far it can scale."}, {"max": 59, "label": "Transitioning", "desc": "Some delegation is happening, but it's inconsistent. Managers have titles but not always real decision rights, and accountability is unevenly distributed."}, {"max": 79, "label": "Structured", "desc": "Decision rights and reporting lines are reasonably clear. The next step is tightening accountability and making sure structure keeps pace as you continue to grow."}, {"max": 100, "label": "Institutionalised", "desc": "Your organisation runs on defined structure rather than founder presence. Focus now shifts to refining governance and preparing for the next stage of scale."}];
+			let answered = {};
+			let qIndex = 0;
 
-let answered = {};
-let qIndex = 0;
+			function render() {
+				const container = document.getElementById("assessment-screen");
+				let html = "";
+				let n = 1;
+				CATEGORIES.forEach((cat, ci) => {
+					html += `<div class="section-wrap"><div class="section-title"><span class="num">${ci + 1}</span>${cat.name}</div><div class="section-sub">${cat.sub}</div>`;
+					QUESTIONS.filter((q) => q.cat === ci).forEach((q) => {
+						html += `<div class="card"><div class="q-text">${n}. ${q.text}</div><div class="scale">`;
+						const labels = [
+							"Strongly Disagree",
+							"Disagree",
+							"Neutral",
+							"Agree",
+							"Strongly Agree",
+						];
+						for (let v = 1; v <= 5; v++) {
+							html += `<input type="radio" name="q${q.id}" id="q${q.id}_${v}" value="${v}" onchange="onAnswer(${q.id})"><label for="q${q.id}_${v}">${labels[v - 1]}</label>`;
+						}
+						html += `</div></div>`;
+						n++;
+					});
+					html += `</div>`;
+				});
+				container.innerHTML =
+					html + container.innerHTML.split('<div class="nav-row">')[1]
+						? container.innerHTML
+						: "";
+			}
 
-function render(){
-  const container = document.getElementById('assessment-screen');
-  let html = '';
-  let n = 1;
-  CATEGORIES.forEach((cat, ci) => {
-    html += `<div class="section-wrap"><div class="section-title"><span class="num">${ci+1}</span>${cat.name}</div><div class="section-sub">${cat.sub}</div>`;
-    QUESTIONS.filter(q=>q.cat===ci).forEach(q=>{
-      html += `<div class="card"><div class="q-text">${n}. ${q.text}</div><div class="scale">`;
-      const labels = ['Strongly Disagree','Disagree','Neutral','Agree','Strongly Agree'];
-      for(let v=1;v<=5;v++){
-        html += `<input type="radio" name="q${q.id}" id="q${q.id}_${v}" value="${v}" onchange="onAnswer(${q.id})"><label for="q${q.id}_${v}">${labels[v-1]}</label>`;
-      }
-      html += `</div></div>`;
-      n++;
-    });
-    html += `</div>`;
-  });
-  container.innerHTML = html + container.innerHTML.split('<div class="nav-row">')[1] ? container.innerHTML : '';
-}
+			// Build sections is done server-side in Python for reliability; JS only wires interactivity below.
+			function onAnswer(id) {
+				const sel = document.querySelector(
+					`input[name="q${id}"]:checked`,
+				);
+				if (sel) answered[id] = parseInt(sel.value);
+				const total = QUESTIONS.length;
+				const done = Object.keys(answered).length;
+				document.getElementById("progressFill").style.width =
+					(done / total) * 100 + "%";
+				document.getElementById("submitBtn").disabled = done < total;
+			}
 
-// Build sections is done server-side in Python for reliability; JS only wires interactivity below.
-function onAnswer(id){
-  const sel = document.querySelector(`input[name="q${id}"]:checked`);
-  if(sel) answered[id] = parseInt(sel.value);
-  const total = QUESTIONS.length;
-  const done = Object.keys(answered).length;
-  document.getElementById('progressFill').style.width = (done/total*100)+'%';
-  document.getElementById('submitBtn').disabled = done < total;
-}
+			function showResults() {
+				document.getElementById("assessment-screen").style.display =
+					"none";
+				document.querySelector(".progress-bar").style.display = "none";
+				document.getElementById("results-screen").style.display =
+					"block";
+				window.scrollTo(0, 0);
 
-function showResults(){
-  document.getElementById('assessment-screen').style.display='none';
-  document.querySelector('.progress-bar').style.display='none';
-  document.getElementById('results-screen').style.display='block';
-  window.scrollTo(0,0);
+				const catScores = CATEGORIES.map((cat, ci) => {
+					const qs = QUESTIONS.filter((q) => q.cat === ci);
+					const sum = qs.reduce(
+						(s, q) => s + (answered[q.id] || 0),
+						0,
+					);
+					const pct = Math.round((sum / (qs.length * 5)) * 100);
+					return { name: cat.name, pct, rec: cat.rec };
+				});
+				const overall = Math.round(
+					catScores.reduce((s, c) => s + c.pct, 0) / catScores.length,
+				);
 
-  const catScores = CATEGORIES.map((cat,ci)=>{
-    const qs = QUESTIONS.filter(q=>q.cat===ci);
-    const sum = qs.reduce((s,q)=>s+(answered[q.id]||0),0);
-    const pct = Math.round((sum/(qs.length*5))*100);
-    return {name:cat.name, pct, rec:cat.rec};
-  });
-  const overall = Math.round(catScores.reduce((s,c)=>s+c.pct,0)/catScores.length);
+				document.getElementById("scoreNum").textContent = overall + "%";
+				const circumference = 2 * Math.PI * 78;
+				const offset = circumference - (overall / 100) * circumference;
+				document.getElementById("scoreCircle").style.strokeDashoffset =
+					offset;
 
-  document.getElementById('scoreNum').textContent = overall+'%';
-  const circumference = 2*Math.PI*78;
-  const offset = circumference - (overall/100)*circumference;
-  document.getElementById('scoreCircle').style.strokeDashoffset = offset;
+				let stage = STAGES[STAGES.length - 1];
+				for (const s of STAGES) {
+					if (overall <= s.max) {
+						stage = s;
+						break;
+					}
+				}
+				document.getElementById("stageBadge").textContent = stage.label;
+				document.getElementById("stageDesc").textContent = stage.desc;
 
-  let stage = STAGES[STAGES.length-1];
-  for(const s of STAGES){ if(overall <= s.max){ stage = s; break; } }
-  document.getElementById('stageBadge').textContent = stage.label;
-  document.getElementById('stageDesc').textContent = stage.desc;
-
-  const colorFor = p => p>=80?'#32CACA':p>=60?'#2ab5b5':p>=40?'#f0c040':p>=20?'#e07030':'#d94040';
-  document.getElementById('barBlocks').innerHTML = catScores.map(c=>`
+				const colorFor = (p) =>
+					p >= 80
+						? "#32CACA"
+						: p >= 60
+							? "#2ab5b5"
+							: p >= 40
+								? "#f0c040"
+								: p >= 20
+									? "#e07030"
+									: "#d94040";
+				document.getElementById("barBlocks").innerHTML = catScores
+					.map(
+						(c) => `
     <div class="bar-block">
       <div class="bar-label"><span>${c.name}</span><span>${c.pct}%</span></div>
       <div class="bar-track"><div class="bar-fill" style="width:${c.pct}%;background:${colorFor(c.pct)}"></div></div>
-    </div>`).join('');
+    </div>`,
+					)
+					.join("");
 
-  const weakest = [...catScores].sort((a,b)=>a.pct-b.pct).slice(0,3);
-  document.getElementById('recBlocks').innerHTML = weakest.map(c=>`
-    <div class="rec-card"><h4>${c.name} (${c.pct}%)</h4><p>${c.rec}</p></div>`).join('');
-  lastResult = {overall: overall, stage: stage.label, weakest: weakest};
-}
+				const weakest = [...catScores]
+					.sort((a, b) => a.pct - b.pct)
+					.slice(0, 3);
+				document.getElementById("recBlocks").innerHTML = weakest
+					.map(
+						(c) => `
+    <div class="rec-card"><h4>${c.name} (${c.pct}%)</h4><p>${c.rec}</p></div>`,
+					)
+					.join("");
+				lastResult = {
+					overall: overall,
+					stage: stage.label,
+					weakest: weakest,
+				};
+			}
 
-let lastResult = null;
-function buildWa(text){ return 'https://wa.me/2348121542574?text=' + encodeURIComponent(text); }
-function sendReport(){
-  const name = document.getElementById('leadName').value.trim();
-  const company = document.getElementById('leadCompany').value.trim();
-  const role = document.getElementById('leadRole').value.trim();
-  const consent = document.getElementById('leadConsent').checked;
-  const msg = document.getElementById('leadMsg');
-  if(!name || !company){ msg.textContent = 'Please add your name and company so we can prepare your report.'; return; }
-  if(!consent){ msg.textContent = 'Please tick the box so we know we may reply to you.'; return; }
-  msg.textContent = '';
-  const r = lastResult;
-  const weak = r.weakest.map(function(w){ return w.name + ' (' + w.pct + '%)'; }).join(', ');
-  const text = 'Hello Bidemi, this is ' + name + (role ? ', ' + role : '') + ' at ' + company + '. I completed the Organisational Design Diagnostic and scored ' + r.overall + '% (' + r.stage + '). Weakest areas: ' + weak + '. Please send me my full report.';
-  window.open(buildWa(text), '_blank');
-}
-function talkIt(){
-  const r = lastResult;
-  const text = 'Hello Bidemi, I completed the Organisational Design Diagnostic and scored ' + r.overall + '% (' + r.stage + '). I would like a 30-minute conversation about the result.';
-  window.open(buildWa(text), '_blank');
-}
+			let lastResult = null;
+			function buildWa(text) {
+				return (
+					"https://wa.me/2348121542574?text=" +
+					encodeURIComponent(text)
+				);
+			}
+			function saveLead(data) {
+				try {
+					fetch("/", {
+						method: "POST",
+						headers: {
+							"Content-Type": "application/x-www-form-urlencoded",
+						},
+						body: new URLSearchParams({
+							"form-name": "org-design-lead",
+							...data,
+						}).toString(),
+						keepalive: true,
+					});
+				} catch (e) {}
+			}
 
-// Inject question sections into DOM on load
-(function build(){
-  const container = document.getElementById('assessment-screen');
-  const navRow = container.querySelector('.nav-row');
-  let html = '';
-  let n = 1;
-  CATEGORIES.forEach((cat, ci) => {
-    html += `<div class="section-wrap"><div class="section-title"><span class="num">${ci+1}</span>${cat.name}</div><div class="section-sub">${cat.sub}</div>`;
-    QUESTIONS.filter(q=>q.cat===ci).forEach(q=>{
-      html += `<div class="card"><div class="q-text">${n}. ${q.text}</div><div class="scale">`;
-      const labels = ['Strongly Disagree','Disagree','Neutral','Agree','Strongly Agree'];
-      for(let v=1;v<=5;v++){
-        html += `<input type="radio" name="q${q.id}" id="q${q.id}_${v}" value="${v}" onchange="onAnswer(${q.id})"><label for="q${q.id}_${v}">${labels[v-1]}</label>`;
-      }
-      html += `</div></div>`;
-      n++;
-    });
-    html += `</div>`;
-  });
-  const wrapDiv = document.createElement('div');
-  wrapDiv.innerHTML = html;
-  container.insertBefore(wrapDiv, navRow.parentElement===container ? navRow : container.querySelector('.nav-row'));
-})();
-</script>
+			function sendReport() {
+				const name = document.getElementById("leadName").value.trim();
+				const company = document
+					.getElementById("leadCompany")
+					.value.trim();
+				const role = document.getElementById("leadRole").value.trim();
+				const consent = document.getElementById("leadConsent").checked;
+				const msg = document.getElementById("leadMsg");
+				if (!name || !company) {
+					msg.textContent =
+						"Please add your name and company so we can prepare your report.";
+					return;
+				}
+				if (!consent) {
+					msg.textContent =
+						"Please tick the box so we know we may reply to you.";
+					return;
+				}
+				msg.textContent = "";
+				const r = lastResult;
+				const weak = r.weakest
+					.map((w) => w.name + " (" + w.pct + "%)")
+					.join(", ");
 
-</body>
+				saveLead({
+					name,
+					company,
+					role,
+					score: r.overall + "%",
+					stage: r.stage,
+					weakest_areas: weak,
+				});
+
+				const text =
+					"Hello Bidemi, this is " +
+					name +
+					(role ? ", " + role : "") +
+					" at " +
+					company +
+					". I completed the Organisational Design Diagnostic and scored " +
+					r.overall +
+					"% (" +
+					r.stage +
+					"). Weakest areas: " +
+					weak +
+					". Please send me my full report.";
+				window.open(buildWa(text), "_blank");
+			}
+			function talkIt() {
+				const r = lastResult;
+				const text =
+					"Hello Bidemi, I completed the Organisational Design Diagnostic and scored " +
+					r.overall +
+					"% (" +
+					r.stage +
+					"). I would like a 30-minute conversation about the result.";
+				window.open(buildWa(text), "_blank");
+			}
+
+			// Inject question sections into DOM on load
+			(function build() {
+				const container = document.getElementById("assessment-screen");
+				const navRow = container.querySelector(".nav-row");
+				let html = "";
+				let n = 1;
+				CATEGORIES.forEach((cat, ci) => {
+					html += `<div class="section-wrap"><div class="section-title"><span class="num">${ci + 1}</span>${cat.name}</div><div class="section-sub">${cat.sub}</div>`;
+					QUESTIONS.filter((q) => q.cat === ci).forEach((q) => {
+						html += `<div class="card"><div class="q-text">${n}. ${q.text}</div><div class="scale">`;
+						const labels = [
+							"Strongly Disagree",
+							"Disagree",
+							"Neutral",
+							"Agree",
+							"Strongly Agree",
+						];
+						for (let v = 1; v <= 5; v++) {
+							html += `<input type="radio" name="q${q.id}" id="q${q.id}_${v}" value="${v}" onchange="onAnswer(${q.id})"><label for="q${q.id}_${v}">${labels[v - 1]}</label>`;
+						}
+						html += `</div></div>`;
+						n++;
+					});
+					html += `</div>`;
+				});
+				const wrapDiv = document.createElement("div");
+				wrapDiv.innerHTML = html;
+				container.insertBefore(
+					wrapDiv,
+					navRow.parentElement === container
+						? navRow
+						: container.querySelector(".nav-row"),
+				);
+			})();
+		</script>
+	</body>
 </html>

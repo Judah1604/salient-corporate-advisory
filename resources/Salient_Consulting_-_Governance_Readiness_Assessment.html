@@ -91,6 +91,16 @@ h3.results-title{text-align:center;font-family:"Cormorant Garamond",serif;font-s
 </style>
 </head>
 <body>
+    <form name="governance-lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="governance-lead">
+  <input name="bot-field">
+  <input name="name">
+  <input name="company">
+  <input name="role">
+  <input name="score">
+  <input name="stage">
+  <input name="weakest_areas">
+</form>
 
 <header class="site-header">
   <div class="logo-text">
@@ -240,6 +250,17 @@ function showResults(){
 
 let lastResult = null;
 function buildWa(text){ return 'https://wa.me/2348121542574?text=' + encodeURIComponent(text); }
+function saveLead(data){
+  try {
+    fetch('/', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: new URLSearchParams({'form-name': 'governance-lead', ...data}).toString(),
+      keepalive: true
+    });
+  } catch(e) {}
+}
+
 function sendReport(){
   const name = document.getElementById('leadName').value.trim();
   const company = document.getElementById('leadCompany').value.trim();
@@ -250,7 +271,10 @@ function sendReport(){
   if(!consent){ msg.textContent = 'Please tick the box so we know we may reply to you.'; return; }
   msg.textContent = '';
   const r = lastResult;
-  const weak = r.weakest.map(function(w){ return w.name + ' (' + w.pct + '%)'; }).join(', ');
+  const weak = r.weakest.map(w => w.name + ' (' + w.pct + '%)').join(', ');
+
+  saveLead({name, company, role, score: r.overall + '%', stage: r.stage, weakest_areas: weak});
+
   const text = 'Hello Bidemi, this is ' + name + (role ? ', ' + role : '') + ' at ' + company + '. I completed the Governance Readiness Check and scored ' + r.overall + '% (' + r.stage + '). Weakest areas: ' + weak + '. Please send me my full report.';
   window.open(buildWa(text), '_blank');
 }
